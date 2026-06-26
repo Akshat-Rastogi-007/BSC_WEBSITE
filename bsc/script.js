@@ -24,13 +24,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Sticky header scroll behavior ----------
   const header = document.getElementById("site-header");
+  let lastScrollY = window.scrollY;
 
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 80) {
+    const currentScrollY = window.scrollY;
+    
+    // Add scrolled class for background styling
+    if (currentScrollY > 80) {
       header.classList.add("scrolled");
     } else {
       header.classList.remove("scrolled");
     }
+
+    // Hide header on scroll down, show on scroll up
+    if (currentScrollY > 150 && currentScrollY > lastScrollY) {
+      header.classList.add("header-hidden");
+    } else {
+      header.classList.remove("header-hidden");
+    }
+    
+    lastScrollY = currentScrollY;
   }, { passive: true });
 
   // ---------- Mobile navigation toggle ----------
@@ -118,28 +131,11 @@ document.addEventListener("DOMContentLoaded", () => {
   //     images: ["img1.jpg", "img2.jpg", ...]
   //   }
 
-  const eventGalleries = {
-    "elevating_student_research": {
-      title: "Elevating Student Research",
-      images: [
-        "event_1p.jpg"
-        // Add more images here when available, e.g.:
-        // "img2.jpg",
-        // "img3.jpg",
-      ]
-    },
-    "choose_right_start_right": {
+          const eventGalleries = {
+    "Choose Right, Start Right event": {
       title: "Choose Right, Start Right",
-      images: [
-        "event_2.jpg"
-        // Add more images here when available
-      ]
-    }
-    // Add new events like:
-    // "new_event_folder": {
-    //   title: "New Event Name",
-    //   images: ["photo1.jpg", "photo2.jpg", "photo3.png"]
-    // }
+      images: ["16.png", "1775113186225.jpg", "1775113186401.jpg", "1775113186428.jpg"]
+    },
   };
 
   // Lightbox elements
@@ -180,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (index >= currentGallery.length) index = 0;
     currentIndex = index;
 
-    const imgPath = `images/events/${currentEventFolder}/${currentGallery[currentIndex]}`;
+    const imgPath = `events/${currentEventFolder}/${currentGallery[currentIndex]}`;
     lightboxImg.style.opacity = "0";
 
     setTimeout(() => {
@@ -253,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lightboxImg) {
     lightboxImg.addEventListener("error", () => {
       // Try to load from the flat events folder instead
-      const fallbackPath = `images/events/${currentGallery[currentIndex]}`;
+      const fallbackPath = `events/${currentGallery[currentIndex]}`;
       if (lightboxImg.src.indexOf(fallbackPath) === -1) {
         lightboxImg.src = fallbackPath;
       }
