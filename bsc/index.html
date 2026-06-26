@@ -4,1193 +4,425 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BSC | Bennett Springers Club</title>
+  <title>Bennett Springer Club — Academic Excellence in Research & Publication</title>
+  <meta name="description"
+    content="The Bennett Springer Club is dedicated to guiding students through rigorous academic research, writing, and successful publication at Bennett University.">
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Libre+Franklin:wght@300;400;500;600&family=Archivo+Narrow:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <style>
-    :root {
-      --cream: #F2ECD9;
-      --cream-dark: #E8DFC8;
-      --cream-darker: #D9D0B8;
-      --ink: #2C1F0E;
-      --ink-light: #6B5744;
-      --ink-faint: #C8B89A;
-      --green: #1C4A2E;
-      --terracotta: #C8511A;
-      --dark-warm: #1C150A;
-      --dark-mid: #3A2E1E;
-      --white-cream: #FAF6EE;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--cream);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.8;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .grain-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.04;
-    }
-
-    .grain-overlay rect {
-      width: 100vw;
-      height: 100vh;
-      filter: url(#grain);
-    }
-
-    /* Paper texture for light sections */
-    .light-section {
-      background-color: var(--cream);
-      position: relative;
-    }
-
-    .light-section::before {
-      content: "";
-      background-image: repeating-linear-gradient(transparent,
-          transparent 31px,
-          #D9D0B8 31px,
-          #D9D0B8 32px);
-      opacity: 0.15;
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .light-section-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    section {
-      position: relative;
-      overflow: hidden;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    .bebas {
-      font-family: 'Bebas Neue', sans-serif;
-      font-weight: normal;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      padding: 11px 28px;
-      border: 1.5px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 0;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      text-decoration: none;
-    }
-
-    .btn:hover {
-      background: var(--ink);
-      color: var(--cream);
-    }
-
-    .btn-green {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .btn-green:hover {
-      background: var(--green);
-      color: var(--cream);
-    }
-
-    /* Navigation */
-    #navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--cream);
-      border-bottom: 1px solid var(--cream-darker);
-      padding: 0 48px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-
-    #navbar.scrolled {
-      background: var(--white-cream);
-      box-shadow: 0 1px 0 var(--cream-darker);
-    }
-
-    .nav-left {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--ink);
-      font-weight: bold;
-    }
-
-    .nav-center {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-center a {
-      font-size: 13px;
-      color: var(--ink-light);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-center a:hover {
-      color: var(--ink);
-    }
-
-    .hamburger-icon {
-      display: none;
-      font-size: 24px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 120px 64px 80px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .hero-rule {
-      width: 80px;
-      border-top: 3px solid var(--green);
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(80px, 12vw, 140px);
-      line-height: 0.92;
-      color: var(--ink);
-      letter-spacing: 0.01em;
-      max-width: 800px;
-    }
-
-    .hero-tagline {
-      font-size: 18px;
-      font-style: italic;
-      color: var(--ink-light);
-      margin-top: 32px;
-    }
-
-    .hero-aim {
-      font-size: 16px;
-      color: var(--ink-light);
-      max-width: 520px;
-      margin-top: 16px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      margin-top: 40px;
-      display: flex;
-      gap: 16px;
-    }
-
-    .hero-decorator {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 64px;
-      color: var(--terracotta);
-      position: absolute;
-      bottom: 48px;
-      right: 64px;
-      line-height: 1;
-    }
-
-    /* About Section */
-    .about {
-      background: var(--dark-warm);
-      padding: 100px 64px;
-      color: var(--white-cream);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .about-num {
-      font-size: 96px;
-      color: #3A2E1E;
-      line-height: 1;
-      font-family: 'Bebas Neue', sans-serif;
-    }
-
-    .about-heading {
-      font-size: 56px;
-      color: var(--white-cream);
-      line-height: 1.1;
-      max-width: 700px;
-      font-family: 'Bebas Neue', sans-serif;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 48px;
-      gap: 32px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--terracotta);
-      border-bottom: 1px solid var(--dark-mid);
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .stat-text {
-      font-size: 14px;
-      color: #C8B89A;
-      line-height: 1.7;
-    }
-
-    /* Events Section */
-    .events {
-      padding: 100px 64px;
-    }
-
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--green);
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .section-heading-dark {
-      font-size: 72px;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .events-layout {
-      display: grid;
-      grid-template-columns: 1fr 400px;
-      gap: 64px;
-      margin-top: 48px;
-    }
-
-    .event-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--cream-darker);
-      cursor: pointer;
-      transition: background 0.2s, padding 0.2s;
-      position: relative;
-    }
-
-    .event-row:hover,
-    .event-row.active {
-      padding-left: 12px;
-      border-left: 2.5px solid var(--green);
-    }
-
-    .event-marker {
-      width: 8px;
-      height: 8px;
-      border: 1.5px solid var(--ink-faint);
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .event-row.active .event-marker,
-    .event-row:hover .event-marker {
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .event-name {
-      flex: 1;
-      font-size: 20px;
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .event-date {
-      font-size: 11px;
-      color: var(--ink-faint);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .event-arrow {
-      font-size: 16px;
-      color: var(--ink-faint);
-      transition: transform 0.2s, color 0.2s;
-    }
-
-    .event-row:hover .event-arrow,
-    .event-row.active .event-arrow {
-      transform: translateX(6px);
-      color: var(--green);
-    }
-
-    .event-panel {
-      background: var(--cream-dark);
-      border: 1px solid var(--cream-darker);
-      position: sticky;
-      top: 80px;
-    }
-
-    .event-panel-img {
-      width: 100%;
-      height: 240px;
-      background: var(--cream-darker);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--cream-darker);
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-
-    .event-panel-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: none;
-      /* remove display: none if src is provided */
-    }
-
-    .photo-label {
-      font-size: 12px;
-      color: var(--ink-faint);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      z-index: 2;
-    }
-
-    .event-panel-body {
-      padding: 28px 32px;
-    }
-
-    .panel-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--green);
-      margin-bottom: 12px;
-    }
-
-    .panel-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 36px;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .panel-desc {
-      font-size: 14px;
-      color: var(--ink-light);
-      line-height: 1.8;
-    }
-
-    /* Team Section - Org Chart Flow */
-    .team {
-      background: var(--dark-warm);
-      padding: 100px 64px;
-    }
-
-    .team .section-heading-dark {
-      color: var(--white-cream);
-      font-size: 64px;
-      text-align: center;
-    }
-
-    .team .section-label {
-      text-align: center;
-    }
-
-    .team-content.org-chart {
-      margin-top: 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow-x: auto;
-      padding-bottom: 20px;
-    }
-
-    .org-row {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      width: 100%;
-    }
-
-    .heads-row {
-      justify-content: space-between;
-      min-width: 900px;
-      margin-top: -1px;
-    }
-
-    .department {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex: 1;
-    }
-
-    .vertical-line {
-      width: 1px;
-      height: 40px;
-      background-color: var(--dark-mid);
-      margin: 0 auto;
-    }
-
-    .vertical-line.short {
-      height: 25px;
-    }
-
-    .branch-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      min-width: 900px;
-    }
-
-    .horizontal-line {
-      width: 80%;
-      height: 1px;
-      background-color: var(--dark-mid);
-    }
-
-    .branch-connections {
-      display: flex;
-      justify-content: space-between;
-      width: 80%;
-    }
-
-    .branch-down {
-      width: 1px;
-      height: 30px;
-      background-color: var(--dark-mid);
-    }
-
-    .member-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-      background: rgba(44, 31, 14, 0.4);
-      border: 1px solid var(--dark-mid);
-      width: 240px;
-    }
-
-    .member-card.department-head,
-    .member-card.co-head {
-      width: 100%;
-      max-width: 160px;
-      padding: 16px;
-    }
-
-    .member-card.co-head {
-      background: transparent;
-      border: 1px dashed var(--dark-mid);
-    }
-
-    .member-photo {
-      border: 1px solid var(--dark-mid);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: var(--dark-mid);
-      position: relative;
-      margin-bottom: 16px;
-      flex-shrink: 0;
-    }
-
-    .member-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .member-photo span {
-      font-size: 10px;
-      color: var(--ink-faint);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: center;
-      padding: 4px;
-      z-index: 1;
-    }
-
-    .leader .member-photo {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-    }
-
-    .department-head .member-photo {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-    }
-
-    .co-head .member-photo {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-    }
-
-    .member-role {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      color: var(--green);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .leader .member-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 36px;
-      color: var(--white-cream);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .department-head .member-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      color: var(--white-cream);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .co-head .member-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
-      color: #C8B89A;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .member-linkedin {
-      color: var(--ink-faint);
-      transition: color 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .member-linkedin:hover {
-      color: var(--white-cream);
-    }
-
-    /* Custom Scrollbar for org chart */
-    .org-chart::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .org-chart::-webkit-scrollbar-track {
-      background: var(--dark-warm);
-    }
-
-    .org-chart::-webkit-scrollbar-thumb {
-      background: var(--dark-mid);
-      border-radius: 4px;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 3px solid var(--green);
-      padding: 64px 64px 40px;
-      position: relative;
-    }
-
-    .footer-bg-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(80px, 14vw, 160px);
-      color: var(--cream-darker);
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .footer-tagline {
-      font-size: 16px;
-      font-style: italic;
-      color: var(--ink-light);
-      margin-top: -30px;
-      /* pull up into the giant text slightly */
-      position: relative;
-      z-index: 2;
-    }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--cream-darker);
-    }
-
-    .footer-copyright {
-      font-size: 12px;
-      color: var(--ink-faint);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      font-size: 12px;
-      color: var(--ink-light);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--ink);
-    }
-
-    /* Animations */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive (max-width: 768px) */
-    @media (max-width: 768px) {
-      .nav-center {
-        display: none;
-        /* hide center links */
-      }
-
-      .hamburger-icon {
-        display: block;
-        /* optional visual toggle */
-      }
-
-      .hero {
-        padding: 80px 24px 60px;
-      }
-
-      .hero h1 {
-        font-size: 72px;
-      }
-
-      .about {
-        padding: 64px 24px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .about-num {
-        display: none;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .events {
-        padding: 64px 24px;
-      }
-
-      .events-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .event-panel {
-        position: static;
-        width: 100%;
-      }
-
-      .team {
-        padding: 64px 24px;
-      }
-
-      .member-card {
-        padding: 16px;
-      }
-
-      .footer {
-        padding: 64px 24px 40px;
-      }
-
-      .footer-bg-text {
-        font-size: 80px;
-      }
-
-      .footer-tagline {
-        margin-top: 0;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- SVG Grain Filter definition -->
-  <svg style="position:absolute;width:0;height:0">
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-      <feBlend in="SourceGraphic" mode="overlay" />
-    </filter>
-  </svg>
+  <!-- Subtle grid overlay -->
+  <div class="linen-overlay" aria-hidden="true"></div>
 
-  <!-- Grain overlay element -->
-  <svg class="grain-overlay" aria-hidden="true">
-    <rect width="100%" height="100%" />
-  </svg>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#" class="site-logo">
+        Bennett Springer <span class="italic">Club</span>
+      </a>
 
-  <!-- Section 1 — Navigation -->
-  <nav id="navbar">
-    <div class="nav-left">BSC</div>
-    <div class="nav-center">
-      <a href="#research">Research</a>
-      <a href="#archive">Archive</a>
-      <a href="#manifesto">Manifesto</a>
+      <nav class="main-nav" id="main-nav">
+      </nav>
+
+      <button class="btn-inquire" id="btn-inquire-desktop">Inquire</button>
+
+      <!-- Mobile hamburger -->
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </div>
-    <div class="nav-right" style="display:flex; align-items:center;">
+  </header>
+
+  <!-- Mobile navigation overlay -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="btn-inquire" style="margin-top: 24px;">Inquire</button>
+  </div>
+
+  <!-- ========== LIGHTBOX / IMAGE SLIDESHOW ========== -->
+  <div class="lightbox-overlay" id="lightbox">
+    <div class="lightbox-title" id="lightbox-title"></div>
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Event gallery image">
     </div>
-  </nav>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next">›</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
 
-  <!-- Section 2 — Hero -->
-  <section class="light-section hero">
-    <div class="light-section-content">
-      <div class="hero-rule fade-up"></div>
-      <h1 class="fade-up">RESEARCH.<br>INNOVATE.<br>PUBLISH.</h1>
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
 
-      <p class="hero-tagline fade-up">A new paradigm for undergraduate intellectual inquiry.</p>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="mission">
+      <!-- Left side — Club info -->
+      <div class="hero-info reveal">
+        <h1>Empowering the <br><span class="italic">Next Generation</span><br>of Scholars.</h1>
 
-      <p class="hero-aim fade-up">Bennett Springers Club is a student-driven community focused on research, innovation,
-        and academic publishing. We organize workshops, events, and discussions to help students explore research
-        opportunities and develop strong analytical and technical skills.</p>
+        <p class="hero-tagline">"A new paradigm for undergraduate intellectual inquiry."</p>
 
-      <div class="hero-buttons fade-up">
-        <a class="btn btn-green" href="#events">Explore Events</a>
-        <a class="btn" href="#team">Meet the Team</a>
+        <p class="hero-desc">
+          The Bennett Springer Club is a student-driven community dedicated to guiding students through the
+          rigorous process of academic research, writing, and successful publication. We organize workshops, events,
+          and discussions to help students explore research opportunities and develop strong analytical and technical
+          skills.
+        </p>
+
+        <div class="hero-links">
+          <a class="hero-link hero-link--primary" href="#events">Explore Events</a>
+          <a class="hero-link hero-link--secondary" href="#team">Meet the Team</a>
+        </div>
       </div>
 
-      <div class="hero-decorator fade-up">&#x2197;</div>
-    </div>
-  </section>
-
-  <!-- Section 3 — About -->
-  <section class="about" id="manifesto">
-    <div class="about-grid">
-      <div class="about-left fade-up">
-        <div class="about-num">01</div>
+      <!-- Right side — Library image -->
+      <div class="hero-image-wrapper reveal reveal-delay-1">
+        <img
+          src="https://lh3.googleusercontent.com/aida/AP1WRLv8TPvHaRJ-ASw8x2VVQDIEpal5N4NAUsDcSih5K2NY7BloUG70tM5XY8FyYZtLCNclJmaLIxi4j4wndxqWU5Wa7wITDMxBp78rN7vHQMx2EewHvTuBcvkg29NpBeCmKVZjJkcyirXL6k61xqPqXkIyCg86i_h85pKFzs601qTDk2NGy5WCEt-V0O-3-Mu4XXBQonQVWpEiDEgwiWEmEaWE_RVWJvoc3XY_dt5qEKGVJm0I0InbNQLQWYUs"
+          alt="Bennett University research library — students collaborating at study tables with warm natural lighting"
+          loading="eager" fetchpriority="high">
+        <div class="hero-image-overlay"></div>
       </div>
-      <div class="about-right">
-        <h2 class="about-heading fade-up">Elevating student research into the global academic discourse.</h2>
+    </section>
 
-        <div class="stats-grid">
-          <div class="stat-col fade-up">
-            <div class="stat-label">METHODOLOGY</div>
-            <div class="stat-text">Rigorous peer-review processes combined with experimental digital humanities
-              approaches.</div>
+    <!-- ===== EVENTS SECTION ===== -->
+    <section class="section-events" id="events">
+      <div class="section-header events-header reveal">
+        <div style="position: relative;">
+          <span class="section-watermark">01</span>
+          <h2 class="section-title">Curriculum <span class="ampersand">&amp;</span> Events</h2>
+        </div>
+      </div>
+
+      <div class="events-grid">
+        <!-- Event Card 1 -->
+        <div class="event-card reveal" data-event="elevating_student_research">
+          <div class="event-card-image">
+            <img src="images/events/event_1p.jpg"
+              alt="Elevating Student Research — career guidance workshop at Bennett University" loading="lazy">
           </div>
-          <div class="stat-col fade-up">
-            <div class="stat-label">PHILOSOPHY</div>
-            <div class="stat-text">Rejecting the mundane. Every project must challenge existing structures of knowledge.
-            </div>
+          <div class="event-card-body">
+            <p class="event-card-date">Mar 31, 2024</p>
+            <h3 class="event-card-title">Elevating Student Research</h3>
           </div>
-          <div class="stat-col fade-up">
-            <div class="stat-label">IMPACT</div>
-            <div class="stat-text">Publications that reach beyond the campus walls into international journals and
-              platforms.</div>
+        </div>
+
+        <!-- Event Card 2 -->
+        <div class="event-card event-card--offset event-card--small reveal reveal-delay-1"
+          data-event="choose_right_start_right">
+          <div class="event-card-image">
+            <img src="images/events/event_2.jpg" alt="Choose Right, Start Right — group photo of speakers and attendees"
+              loading="lazy">
+          </div>
+          <div class="event-card-body">
+            <p class="event-card-date">Apr 24, 2024</p>
+            <h3 class="event-card-title">Choose Right, Start Right</h3>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Section 4 — Events -->
-  <section class="light-section events" id="events">
-    <div class="light-section-content">
-      <span class="section-label fade-up">02 — EVENTS</span>
-      <h2 class="section-heading-dark fade-up">Things we've built</h2>
-
-      <div class="events-layout">
-        <div class="events-list">
-
-          <div class="event-row fade-up" data-index="0">
-            <span class="event-marker"></span>
-            <span class="event-name">BSC – Choose Right, Start Right</span>
-            <span class="event-date">Mar 31</span>
-            <span class="event-arrow">&rarr;</span>
-          </div>
-
-          <div class="event-row fade-up" data-index="1">
-            <span class="event-marker"></span>
-            <span class="event-name">Successfully Hosted: Choose Right ✨</span>
-            <span class="event-date">Apr 24</span>
-            <span class="event-arrow">&rarr;</span>
-          </div>
-
-        </div>
-
-        <div class="events-panel-col">
-          <div class="event-panel fade-up" id="event-panel">
-            <div class="event-panel-img" id="panel-img">
-              <span class="photo-label" id="panel-photo-label">Event 1 Photo</span>
-            </div>
-            <div class="event-panel-body">
-              <p class="panel-tag" id="panel-tag">Workshop &middot; Jan 2024</p>
-              <h3 class="panel-title" id="panel-title">Event Name</h3>
-              <p class="panel-desc" id="panel-desc">Event description goes here. Replace with actual content when
-                available.</p>
-            </div>
-          </div>
+    <!-- ===== TEAM SECTION ===== -->
+    <section class="section-team" id="team">
+      <div class="team-header reveal">
+        <div style="position: relative;">
+          <span class="section-watermark">02</span>
+          <h2 class="section-title">Leadership <span class="ampersand">&amp;</span> Faculty</h2>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Section 5 — Team -->
-  <section class="team" id="team">
-    <span class="section-label fade-up">03 — TEAM</span>
-    <h2 class="section-heading-dark fade-up">The people behind BSC</h2>
+      <!-- Org Chart Tree -->
+      <div class="org-chart">
 
-    <div class="team-content org-chart">
+        <!-- Level 1: President -->
+        <div class="org-level-1 reveal">
+          <div class="member-node member-node--president">
+            <div class="member-photo member-photo--lg">
+              <img src="images/team_members/photo-president.png" alt="Ananya Sharma"
+                onerror="this.style.display='none'">
+              <span class="member-initials member-initials--lg" style="position:relative; z-index:0;">AS</span>
+            </div>
+            <h3 class="member-name member-name--lg">Ananya Sharma</h3>
+            <p class="member-role member-role--burgundy">President</p>
+          </div>
+        </div>
 
-      <!-- Row 1: President -->
-      <div class="org-row row-1 fade-up">
-        <div class="member-card leader">
-          <div class="member-photo" id="photo-president"><img src="images/team_members/photo-president.png"
-              alt="Ananya Sharma" onerror="this.style.display='none'"></div>
-          <p class="member-role">PRESIDENT</p>
-          <h3 class="member-name" data-name="Name Here">Ananya Sharma</h3>
-          <a class="member-linkedin" href="#" data-linkedin="link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <div class="connector-v reveal"></div>
+
+        <!-- Level 2: Vice President -->
+        <div class="org-level-2-wrapper reveal">
+          <div class="org-level-2">
+            <div class="h-line"></div>
+            <div class="central-drop"></div>
+            <div class="org-level-2-nodes">
+              <div class="member-node">
+                <div class="member-photo member-photo--md">
+                  <img src="images/team_members/photo-vp.jpg" alt="Utkarsh Gupta" onerror="this.style.display='none'">
+                  <span class="member-initials member-initials--md" style="position:relative; z-index:0;">UG</span>
+                </div>
+                <h3 class="member-name member-name--md">Utkarsh Gupta</h3>
+                <p class="member-role member-role--muted">Vice President</p>
+                <a class="member-linkedin" href="https://www.linkedin.com/in/utkarshguptabennett2028/" target="_blank"
+                  rel="noopener noreferrer">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector-v reveal"></div>
+
+        <!-- Level 3: Department Heads & Co-Heads -->
+        <div class="org-level-3-wrapper reveal">
+          <div class="org-level-3">
+            <div class="h-line"></div>
+            <div class="org-level-3-nodes">
+
+              <!-- Dept: Tech -->
+              <div class="dept-column">
+                <div class="member-node reveal reveal-delay-1">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-tech-head.png" alt="Akshat" onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">AR</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Akshat</h3>
+                  <p class="member-role member-role--muted">Tech Team</p>
+                  <a class="member-linkedin" href="https://www.linkedin.com/in/akshtrastogi/" target="_blank"
+                    rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+                <div class="connector-v connector-v--short"></div>
+                <div class="member-node member-node--cohead reveal reveal-delay-2">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-tech-cohead.png" alt="Priyanshu Yadav"
+                      onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">PY</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Priyanshu Yadav</h3>
+                  <p class="member-role member-role--muted">Tech Team</p>
+                  <a class="member-linkedin" href="https://www.linkedin.com/in/priyanshu-yadav-a82416322/"
+                    target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Dept: Social Media -->
+              <div class="dept-column">
+                <div class="member-node reveal reveal-delay-1">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-sm-head.png" alt="Anya Yadav"
+                      onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">AY</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Anya Yadav</h3>
+                  <p class="member-role member-role--muted">Social Media</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+                <div class="connector-v connector-v--short"></div>
+                <div class="member-node member-node--cohead reveal reveal-delay-2">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-sm-cohead.png" alt="Aditya" onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">AD</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Aditya</h3>
+                  <p class="member-role member-role--muted">Social Media</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Dept: Management -->
+              <div class="dept-column">
+                <div class="member-node reveal reveal-delay-1">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-mgmt-head.png" alt="Sunidhi"
+                      onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">SN</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Sunidhi</h3>
+                  <p class="member-role member-role--muted">Management</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+                <div class="connector-v connector-v--short"></div>
+                <div class="member-node member-node--cohead reveal reveal-delay-2">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-mgmt-cohead.png" alt="Arnav"
+                      onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">AN</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Arnav</h3>
+                  <p class="member-role member-role--muted">Management</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Dept: Design -->
+              <div class="dept-column">
+                <div class="member-node reveal reveal-delay-1">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-design-head.png" alt="Ilyas"
+                      onerror="this.onerror=null; this.style.display='none';">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">IL</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Ilyas</h3>
+                  <p class="member-role member-role--muted">Design</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+                <div class="connector-v connector-v--short"></div>
+                <div class="member-node member-node--cohead reveal reveal-delay-2">
+                  <div class="member-photo member-photo--sm">
+                    <img src="images/team_members/photo-design-cohead.png" alt="Tarrush"
+                      onerror="this.style.display='none'">
+                    <span class="member-initials member-initials--sm" style="position:relative; z-index:0;">TR</span>
+                  </div>
+                  <h3 class="member-name member-name--sm">Tarrush</h3>
+                  <p class="member-role member-role--muted">Design</p>
+                  <a class="member-linkedin" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section-contact contact-divider" id="contact">
+      <div style="position: relative;">
+        <span class="section-watermark">03</span>
+      </div>
+      <div class="contact-grid">
+        <!-- Left: Info -->
+        <div class="reveal">
+          <h2 class="contact-title">Correspondence</h2>
+          <p class="contact-desc">Interested in submitting manuscripts or inquiring about membership? Please direct
+            your correspondence to our editorial office.</p>
+
+          <div class="contact-info">
+            <div class="contact-info-row">
+              <span class="contact-info-label">Location</span>
+              <span class="contact-info-value">Bennett University<br><span class="subtitle">Greater Noida</span></span>
+            </div>
+            <div class="contact-info-row">
+              <span class="contact-info-label">Email</span>
+              <a class="contact-email" href="mailto:springerclub@bennett.edu.in">springerclub@bennett.edu.in</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <form class="contact-form reveal reveal-delay-1" id="contact-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="full-name">Full Name</label>
+            <input class="form-input" type="text" id="full-name" name="full-name" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inst-email">Institutional Email</label>
+            <input class="form-input" type="email" id="inst-email" name="inst-email" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inquiry">Inquiry</label>
+            <textarea class="form-textarea" id="inquiry" name="inquiry" rows="3"></textarea>
+          </div>
+          <button class="btn-submit" type="submit">Submit Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <!-- Left: Brand + Social links -->
+      <div class="footer-brand">
+        <span class="footer-logo-text">
+          Bennett Springer <span class="italic">Club</span>
+        </span>
+        <div class="footer-socials">
+          <!-- LinkedIn -->
+          <a class="footer-social-link" href="https://www.linkedin.com/company/bsc-bennett-university/" target="_blank"
+            rel="noopener noreferrer" aria-label="BSC LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path
                 d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a class="footer-social-link" href="https://www.instagram.com/scset.bsc/" target="_blank"
+            rel="noopener noreferrer" aria-label="BSC Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
             </svg>
           </a>
         </div>
       </div>
 
-      <div class="vertical-line fade-up"></div>
-
-      <!-- Row 2: Vice President -->
-      <div class="org-row row-2 fade-up">
-        <div class="member-card leader">
-          <div class="member-photo" id="photo-vp">
-            <img src="images/team_members/photo-vp.jpg" alt="Utkarsh Gupta">
-          </div>
-          <p class="member-role">VICE PRESIDENT</p>
-          <h3 class="member-name" data-name="Name Here">Utkarsh Gupta</h3>
-          <a class="member-linkedin" href="https://www.linkedin.com/in/utkarshguptabennett2028/"
-            data-linkedin="https://www.linkedin.com/in/utkarshguptabennett2028/">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path
-                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-            </svg>
-          </a>
-        </div>
+      <!-- Right: Copyright -->
+      <div class="footer-copyright">
+        © 2026 Bennett Springer Club.<br>An Institutional Affiliate.
       </div>
-
-
-
-      <!-- Branching to Heads -->
-      <div class="branch-container fade-up">
-        <div class="vertical-line"></div>
-        <div class="horizontal-line"></div>
-        <div class="branch-connections">
-          <div class="branch-down"></div>
-          <div class="branch-down"></div>
-          <div class="branch-down"></div>
-          <div class="branch-down"></div>
-        </div>
-      </div>
-
-      <!-- Row 4 & 5: Heads and Co-Heads -->
-      <div class="org-row heads-row fade-up">
-
-        <!-- Dept 1: Tech -->
-        <div class="department">
-          <div class="member-card department-head">
-            <div class="member-photo" id="photo-tech-head"><img src="images/team_members/photo-tech-head.png"
-                alt="Akshat" onerror="this.style.display='none'"></div>
-            <p class="member-role">TECH TEAM</p>
-            <h3 class="member-name" data-name="Name Here">Akshat</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-          <div class="vertical-line short"></div>
-          <div class="member-card co-head">
-            <div class="member-photo" id="photo-tech-cohead"><img src="images/team_members/photo-tech-cohead.png"
-                alt="Priyanshu Yadav" onerror="this.style.display='none'"></div>
-            <p class="member-role">TECH TEAM</p>
-            <h3 class="member-name" data-name="Name Here">Priyanshu Yadav</h3>
-            <a class="member-linkedin" href="https://www.linkedin.com/in/priyanshu-yadav-a82416322/"
-              data-linkedin="https://www.linkedin.com/in/priyanshu-yadav-a82416322/"><svg
-                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-        </div>
-
-
-
-        <!-- Dept 3: Social Media -->
-        <div class="department">
-          <div class="member-card department-head">
-            <div class="member-photo" id="photo-sm-head"><img src="images/team_members/photo-sm-head.png"
-                alt="Anya Yadav" onerror="this.style.display='none'"></div>
-            <p class="member-role">SOCIAL MEDIA</p>
-            <h3 class="member-name" data-name="Name Here">Anya Yadav</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-          <div class="vertical-line short"></div>
-          <div class="member-card co-head">
-            <div class="member-photo" id="photo-sm-cohead"><img src="images/team_members/photo-sm-cohead.png"
-                alt="Aditya" onerror="this.style.display='none'"></div>
-            <p class="member-role">SOCIAL MEDIA</p>
-            <h3 class="member-name" data-name="Name Here">Aditya</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-        </div>
-
-        <!-- Dept 4: Management -->
-        <div class="department">
-          <div class="member-card department-head">
-            <div class="member-photo" id="photo-mgmt-head"><img src="images/team_members/photo-mgmt-head.png"
-                alt="Sunidhi" onerror="this.style.display='none'"></div>
-            <p class="member-role">MANAGEMENT</p>
-            <h3 class="member-name" data-name="Name Here">Sunidhi</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-          <div class="vertical-line short"></div>
-          <div class="member-card co-head">
-            <div class="member-photo" id="photo-mgmt-cohead"><img src="images/team_members/photo-mgmt-cohead.png"
-                alt="Arnav" onerror="this.style.display='none'"></div>
-            <p class="member-role">MANAGEMENT</p>
-            <h3 class="member-name" data-name="Name Here">Arnav</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-        </div>
-
-        <!-- Dept 5: Design -->
-        <div class="department">
-          <div class="member-card department-head">
-            <div class="member-photo" id="photo-design-head"><img src="images/team_members/photo-design-head.png"
-                alt="Ilyas" onerror="this.style.display='none'"></div>
-            <p class="member-role">DESIGN</p>
-            <h3 class="member-name" data-name="Name Here">Ilyas</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-          <div class="vertical-line short"></div>
-          <div class="member-card co-head">
-            <div class="member-photo" id="photo-design-cohead"><img src="images/team_members/photo-design-cohead.png"
-                alt="Tarrush" onerror="this.style.display='none'"></div>
-            <p class="member-role">DESIGN</p>
-            <h3 class="member-name" data-name="Name Here">Tarrush</h3>
-            <a class="member-linkedin" href="#" data-linkedin="link"><svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg></a>
-          </div>
-        </div>
-
-      </div>
-
     </div>
-  </section>
-
-  <!-- Section 6 — Footer -->
-  <footer class="light-section footer" id="archive">
-    <div class="light-section-content">
-      <div class="footer-bg-text fade-up">BSC</div>
-      <p class="footer-tagline fade-up">Bennett Springers Club — Where Research Meets Innovation.</p>
-
-      <div class="footer-bottom fade-up">
-        <div class="footer-copyright">
-          © 2024 Bennett Springers Club
-        </div>
-        <div class="footer-links">
-          <a href="https://www.instagram.com/scset.bsc/">Instagram</a>
-          <a href="https://www.linkedin.com/company/bsc-bennett-university/">LinkedIn</a>
-
-        </div>
-      </div>
+    <div class="footer-credit">
+      Designed and made by Akshat Rastogi
     </div>
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-      // Navbar scroll effect
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 80) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      });
-
-      // Events Interaction
-      const events = [
-        {
-          name: "Choose Right, Start Right - Career Guidance",
-          tag: "Session · Mar 31, 2024",
-          photo: "images/events/event_1p.jpg",
-          desc: "Explore AI, Cloud, Cyber Security & more. Speakers: Shubham Raj & Sachin Jha."
-        },
-        {
-          name: "Successfully Hosted: Choose Right, Start Right ✨",
-          tag: "Post-Event · Apr 2024",
-          photo: "images/events/event_2.jpg",
-          desc: "An insightful session on exploring career paths in AI, Cloud Computing, Cyber Security, and more. Grateful to our speakers Shubham Raj and SACHIN KUMAR JHA."
-        }
-      ];
-
-      function activateEvent(index) {
-        document.querySelectorAll('.event-row').forEach((r, i) => {
-          r.classList.toggle('active', i === index);
-        });
-
-        const e = events[index];
-        document.getElementById('panel-title').textContent = e.name;
-        document.getElementById('panel-tag').textContent = e.tag;
-        document.getElementById('panel-desc').textContent = e.desc;
-
-        const panelImg = document.getElementById('panel-img');
-        panelImg.style.backgroundImage = `url('${e.photo}')`;
-        panelImg.style.backgroundSize = 'cover';
-        panelImg.style.backgroundPosition = 'center';
-
-        const photoLabel = document.getElementById('panel-photo-label');
-        if (photoLabel) {
-          photoLabel.style.display = 'none';
-        }
-      }
-
-      document.querySelectorAll('.event-row').forEach((row, i) => {
-        row.addEventListener('click', () => activateEvent(i));
-      });
-
-      activateEvent(0); // activate first by default
-
-      // Fade-up Animations with IntersectionObserver
-      const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-      };
-
-      const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('.fade-up').forEach(el => {
-        observer.observe(el);
-      });
-
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 
 </html>
